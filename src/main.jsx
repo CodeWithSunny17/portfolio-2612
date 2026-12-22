@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import data from '../data.json';
 import '../style.css';
@@ -8,12 +8,30 @@ import { Card } from './components/ui/card';
 
 function Orbit() {
   return (
-    <div className="hero-art" aria-hidden="true" style={{ background: 'transparent' }}>
-      <div className="orbital orbital-one" style={{ borderColor: 'rgba(212, 93, 63, 0.3)' }} />
-      <div className="orbital orbital-two" style={{ borderColor: 'rgba(59, 130, 246, 0.3)' }} />
-      <div className="planet" style={{ boxShadow: '0 0 50px rgba(212, 93, 63, 0.2)' }}>
-        <div className="planet-core" />
+    <div className="hero-art" aria-hidden="true">
+      <div className="orbital-glow" />
+      <div className="orbit-ring ring-one">
+        <div className="orbit-spin">
+          <i className="orbit-dot" />
+        </div>
       </div>
+      <div className="orbit-ring ring-two">
+        <div className="orbit-spin">
+          <i className="orbit-dot" />
+        </div>
+      </div>
+      <div className="orbit-ring ring-three">
+        <div className="orbit-spin">
+          <i className="orbit-dot" />
+        </div>
+      </div>
+      <div className="planet">
+        <span className="planet-shine" />
+        <span className="planet-core" />
+      </div>
+      <span className="glass-chip chip-top">SYSTEMS / 01</span>
+      <span className="glass-chip chip-right">DESIGN × ENGINEERING</span>
+      <span className="glass-chip chip-bottom">JAVA · SPRING · WEB</span>
     </div>
   );
 }
@@ -84,6 +102,78 @@ function Dashboard() {
   );
 }
 
+function SunIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  );
+}
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
+      ? 'light'
+      : 'dark'
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      /* storage unavailable — theme still applies for this session */
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#08080a' : '#f4efe7');
+    }
+  }, [theme]);
+
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
+
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={() => setTheme(nextTheme)}
+      aria-label={`Switch to ${nextTheme} mode`}
+      title={`Switch to ${nextTheme} mode`}
+    >
+      {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+    </button>
+  );
+}
+
 function CopyEmailButton({ email }) {
   const [copied, setCopied] = useState(false);
 
@@ -133,9 +223,12 @@ function App() {
             <a href="#craft">Toolkit</a>
             <a href="#about">About</a>
           </nav>
-          <a className="nav-contact" href={`mailto:${data.email}`}>
-            Let’s talk <span aria-hidden="true">→</span>
-          </a>
+          <div className="topbar-actions">
+            <ThemeToggle />
+            <a className="nav-contact" href={`mailto:${data.email}`}>
+              Let’s talk <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </header>
 
