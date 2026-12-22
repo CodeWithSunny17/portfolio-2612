@@ -8,21 +8,12 @@ import { Card } from './components/ui/card';
 
 function Orbit() {
   return (
-    <div className="hero-art" aria-hidden="true">
-      <div className="orbital orbital-one" />
-      <div className="orbital orbital-two" />
-      <div className="orbital orbital-three" />
-      <div className="axis axis-x" />
-      <div className="axis axis-y" />
-      <div className="planet">
+    <div className="hero-art" aria-hidden="true" style={{ background: 'transparent' }}>
+      <div className="orbital orbital-one" style={{ borderColor: 'rgba(212, 93, 63, 0.3)' }} />
+      <div className="orbital orbital-two" style={{ borderColor: 'rgba(59, 130, 246, 0.3)' }} />
+      <div className="planet" style={{ boxShadow: '0 0 50px rgba(212, 93, 63, 0.2)' }}>
         <div className="planet-core" />
       </div>
-      <span className="art-tag tag-top">SYSTEMS / 01</span>
-      <span className="art-tag tag-right">DESIGN × ENGINEERING</span>
-      <span className="art-tag tag-bottom">JAVA | SPRING | WEB</span>
-      <span className="orbit-dot dot-a" />
-      <span className="orbit-dot dot-b" />
-      <span className="orbit-dot dot-c" />
     </div>
   );
 }
