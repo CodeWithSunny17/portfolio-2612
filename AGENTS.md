@@ -16,7 +16,7 @@ This repository is a personal portfolio for Sunny Kumar, built with Vite, React,
 - **Tech Stack:** React (JSX), Vite, standard CSS.
 - **Data Source:** `data.json` serves as the primary content source for the site.
 - **UI Primitives:** Located in `src/components/ui/` (`button.jsx`, `badge.jsx`, `card.jsx`).
-- **Entry Points:** `index.html` (theme bootstrap, fonts, favicon), `src/main.jsx` (app, orbital art, theme toggle, copy-email button).
+- **Entry Points:** `index.html` (theme bootstrap, fonts, favicon; viewport meta includes `viewport-fit=cover` for safe-area insets), `src/main.jsx` (app, orbital art, theme toggle, copy-email button, mount-time deep-link scroll alignment).
 - **CSS:** Single stylesheet `style.css`; all design tokens live in `:root` and are overridden for light mode under `html[data-theme='light']`.
 
 ## Design System — "Orbital Glass"
@@ -26,9 +26,10 @@ This repository is a personal portfolio for Sunny Kumar, built with Vite, React,
 - **Fixed Palette Surfaces:** The dashboard preview (`.ui-window` and children) intentionally stays dark in both themes using `--win-*` variables.
 - **Ember Surfaces:** Primary CTA (`.ui-button-default`) and `.nav-contact:hover` use the ember gradient/hover color with `--on-ember` (`#1f0c06`) text for contrast in both themes.
 - **Typography:** `Manrope` (display), `DM Sans` (body), `DM Mono` (labels/tags), `Instrument Serif` italic (accent words via `h1 em`, `h2 em` with gradient text clip).
-- **Layout:** Container `--container: 1160px`, gutter `--pad-x: clamp(18px, 5vw, 40px)`; fluid type/spacing via `clamp()`.
-- **Breakpoints:** `1040px` (about collapses), `900px` (hero/metrics/feature/contact stack), `680px` (topbar nav hidden, tighter cards/dashboard), `420px` (compact topbar, smaller type).
-- **Motion:** Orbit rings, planet float, chip float, status pulse, bar rise, hover lifts, and scroll-driven reveals (`animation-timeline: view()` behind `@supports`). Animate only `transform`/`opacity`; honor `prefers-reduced-motion`.
+- **Layout:** Container `--container: 1160px`, gutter `--pad-x: clamp(18px, 5vw, 40px)` (16px on phones); fluid type/spacing via `clamp()`.
+- **Breakpoints:** `1040px` (about collapses), `900px` (hero/metrics/feature/contact stack, dashboard window stops floating), `680px` (topbar nav hidden, tighter cards, lighter blur, 3-up KPI row kept single-line), `560px` (phone layout — compact topbar, stacked KPI list with sidebar hidden, tighter type/spacing, footer reflow), `380px` (ultra-narrow 320–380px tuning). Verified on Galaxy S24 viewport 360×780 @3x, plus 320/412/560/600/780×360 landscape/1440.
+- **Mobile & Touch:** `overflow-x: clip` on `html`, `body`, and `.hero-art` keeps the rotated orbit rings from widening the mobile layout viewport (rings are sized off `.hero-art`, not `vw`). All interactive controls are ≥44px tall. Safe-area insets are respected via `viewport-fit=cover` plus `env(safe-area-inset-*)` on `body`, `.topbar`, and footer. Under `680px`, small pills skip `backdrop-filter` and larger glass panels drop to lighter `blur(14px)`; on `(hover: none)` hover lifts are neutralized and `:active` presses are used instead.
+- **Motion:** Orbit rings, planet float, chip float, status pulse, bar rise, hover lifts, and scroll-driven reveals (`animation-timeline: view()` behind `@supports`). Animate only `transform`/`opacity`; honor `prefers-reduced-motion`. Scroll-driven reveals are limited to `min-width: 901px` so phones get instant paint.
 
 ## Guidelines for Changes
 - **Accessibility:** Ensure all interactive elements have `aria-label` or descriptive text, proper `:focus-visible` states, skip link, decorative art marked `aria-hidden`, external links `rel="noopener noreferrer"`, and curly punctuation in copy.

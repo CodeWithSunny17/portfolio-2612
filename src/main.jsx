@@ -204,6 +204,47 @@ function App() {
   const project = data.experience?.find((item) => item.product === data.featuredProject);
   const year = new Intl.DateTimeFormat('en', { year: 'numeric' }).format(new Date());
 
+  // Deep links (e.g. /#work) arrive before React mounts the sections,
+  // so the browser's native anchor jump has nothing to scroll to. Redo it once mounted,
+  // and re-align after web fonts swap in unless the visitor already started scrolling.
+  useEffect(() => {
+    let id = window.location.hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      /* keep raw hash */
+    }
+    if (!id) return undefined;
+
+    let cancelled = false;
+    let lastY = null;
+    const jump = () => {
+      if (cancelled) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      // Bypass `scroll-behavior: smooth` so deep links land instantly.
+      const root = document.documentElement;
+      const prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      target.scrollIntoView({ block: 'start' });
+      root.style.scrollBehavior = prev;
+      lastY = window.scrollY;
+    };
+
+    const raf = window.requestAnimationFrame(jump);
+    document.fonts?.ready.then(() => {
+      if (cancelled || lastY === null) return;
+      if (Math.abs(window.scrollY - lastY) <= 4) {
+        window.requestAnimationFrame(jump);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#main-content">
