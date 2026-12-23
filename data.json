@@ -49,14 +49,14 @@
       "period": "June 2025 – Present",
       "summary": "Building a scalable User and Task Management platform supporting complex RBAC and hierarchical permissions for multi-level organizational workflows and access governance.",
       "highlights": [
-        "Developed highly interactive frontend modules with Angular, TypeScript, and Angular Material, enabling user onboarding, task lifecycle management, approval workflows, and seamless CRUD operations.",
-        "Designed and implemented secure, scalable Spring Boot REST APIs for authentication, role hierarchy mapping, department and workstream management, shift scheduling, and QC/Manager review pipelines.",
-        "Strengthened application security using JWT authentication, Angular route guards, backend authorization layers, and centralized error handling — reducing unauthorized access incidents by 40%.",
-        "Built backend-driven time-tracking and productivity analytics dashboards, providing managers with real-time daily and weekly performance insights across multiple operational teams.",
-        "Designed and integrated OIDC-based Single Sign-On (SSO) authentication for secure federated login, centralized identity management, and seamless access across application modules.",
-        "Developed a configurable dynamic task management table supporting runtime column addition/removal, inline editing, task discussions, and structured error logging.",
+        "Developed highly interactive frontend modules using Angular, TypeScript, and Angular Material, enabling efficient user onboarding, task lifecycle management, approval workflows, and seamless CRUD operations.",
+        "Designed and implemented secure and scalable Spring Boot REST APIs for authentication, role hierarchy mapping, department/workstream management, shift scheduling, and QC/Manager review pipelines.",
+        "Built backend-driven time-tracking and productivity analytics dashboards providing managers with real-time daily and weekly performance insights across multiple operational teams.",
+        "Designed and integrated OIDC-based Single Sign-On (SSO) authentication, enabling secure federated login, centralized identity management, and seamless user access across application modules while enhancing authentication security and user experience.",
+        "Strengthened application security using JWT authentication, Angular route guards, backend authorization layers, and centralized error handling, reducing unauthorized access incidents by 40%.",
+        "Developed a configurable dynamic task management table supporting runtime column addition/removal, inline editing, task discussions, and structured error logging for flexible workflow customization.",
         "Implemented a multi-stage Editor → QC → Manager → Pod Lead workflow with role-based access control, audit tracking, and dashboard-level filtering to monitor task status, reviews, and operational bottlenecks.",
-        "Worked with AWS cloud services for application deployment, cloud infrastructure, monitoring, and scalable application environments."
+        "Worked with AWS cloud services for application deployment, cloud infrastructure, monitoring, and supporting scalable application environments."
       ],
       "tags": [
         "Angular",
@@ -76,9 +76,9 @@
       "period": "June 2022 – May 2025",
       "summary": "Developed an intelligent analytics experience that brings customer insights to life and helps teams explore churn-reduction strategies.",
       "highlights": [
-        "Built an engaging, intelligent frontend with HTML, CSS, JavaScript, React.js, Redux, and a charting library to elevate the user experience and data visualization.",
-        "Translated Figma designs into polished, user-friendly frontend code in close partnership with the design team, boosting user satisfaction by 20% and reducing user error rates by 30%.",
-        "Developed RESTful APIs in Java Spring Boot to integrate seamlessly with the frontend, and integrated the OpenAI API to strategize churn reduction."
+        "Incorporated HTML, CSS, JavaScript, React.js, Redux, and a charting library to develop an intelligent and engaging frontend, enhancing the user experience and visual representation of data.",
+        "Worked closely with the design team to accurately translate Figma designs into visually appealing and user-friendly frontend code, leading to a 20% boost in user satisfaction and a 30% decrease in user error rates.",
+        "Developed RESTful APIs in Java Spring Boot to seamlessly integrate with the frontend, integrating the OpenAI API to strategize churn reduction."
       ],
       "tags": [
         "React.js",
@@ -97,10 +97,10 @@
       "period": "June 2022 – May 2025",
       "summary": "Improved a large employee management application with polished screens and faster data-heavy workflows.",
       "highlights": [
-        "Designed and developed 15+ new, user-centric screens and enhanced 20+ existing screens, improving usability with responsive, intuitive UI aligned to client requirements and project goals.",
-        "Optimized table rendering for large datasets with pagination, virtual scrolling, and data caching techniques, improving performance by 30%.",
-        "Designed and implemented Spring Boot RESTful services with optimized database queries and pagination support, enabling efficient processing and retrieval of large-scale employee data.",
-        "Built reusable, scalable React UI components with modern JavaScript practices, reducing code duplication and improving development efficiency across modules."
+        "Designed and developed 15+ new, user-centric screens and enhanced 20+ existing screens, improving usability. Focused on creating a responsive, intuitive UI to align with client requirements and project goals.",
+        "Optimized the table component for rendering large datasets by integrating pagination, virtual scrolling, and data caching techniques, resulting in a 30% performance improvement.",
+        "Designed and implemented Spring Boot RESTful services with optimized database queries and pagination support, enabling efficient processing and retrieval of large-scale employee data across the application.",
+        "Built reusable and scalable UI components using React and modern JavaScript practices, reducing code duplication and improving development efficiency across multiple modules of the application."
       ],
       "tags": [
         "React.js",

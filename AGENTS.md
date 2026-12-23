@@ -6,11 +6,20 @@ This repository is a personal portfolio for Sunny Kumar, built with Vite, React,
 - `npm run dev`: Start the Vite development server (served under `/portfolio-2612/`, usually at http://localhost:5173/portfolio-2612/).
 - `npm run build`: Build for production.
 - `npm run preview`: Preview the production build locally.
+- `npm test`: Run the resume parser / sync unit tests (`node --test`).
+- `npm run sync:resume`: Sync `data.json` from the newest PDF in the public Drive folder (add `-- --dry-run` to preview, `-- --force` to re-sync, `-- --pdf <file>` to parse a local PDF).
 
 ## Deployment
-- Free hosting via GitHub Actions → GitHub Pages (`.github/workflows/deploy.yml`) on every push to `main`.
+- Free hosting via GitHub Actions → GitHub Pages (`.github/workflows/deploy.yml`) on every push to `main` (also supports manual `workflow_dispatch`).
 - Live URL: https://codewithsunny17.github.io/portfolio-2612/
 - `vite.config.js` sets `base: '/portfolio-2612/'`, so root-absolute asset links (e.g. `/favicon.svg`) are rewritten at build time.
+
+## Resume Sync
+- Google Drive folder (public): https://drive.google.com/drive/folders/1vr-aVn9isZesgSfqH7oqEz6m85gaQ4YM — the uploaded PDF with the newest timestamp wins.
+- `.github/workflows/sync-resume.yml` polls the folder every 15 minutes (and on manual dispatch / sync-script changes). When a newer PDF appears it runs `scripts/sync-resume.mjs`, commits `data.json`, `index.html`, and `.resume-sync.json`, pushes to `main`, then dispatches `deploy.yml` (a `GITHUB_TOKEN` push does not trigger other workflows by itself).
+- `scripts/resume-parser.mjs` parses the one-page LaTeX resume template (header, work experience, skills, education, links). It expects the sections `Work Experience`, `Skills`, `Education`; update the parser and `scripts/resume-sync.test.mjs` if the template changes.
+- `scripts/sync-resume.mjs` replaces resume-driven fields (name, role, headline, email, phone, socials, metrics, experience companies/roles/products/locations/periods/summaries matching existing roles/highlights/tags, featured project, skills, education) and preserves editorial fields (tagline, intro/about with years refreshed, availability, location, theme). `.resume-sync.json` records the last synced Drive file ID/timestamp; delete it or pass `--force` to force a resync.
+- Google Drive is polled by schedule (not a push webhook) since the folder is public with no OAuth app; expect up to ~15 minutes (plus Actions queue time) after uploading a resume.
 
 ## Key Architecture
 - **Tech Stack:** React (JSX), Vite, standard CSS.

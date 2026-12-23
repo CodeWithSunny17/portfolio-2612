@@ -1,0 +1,67 @@
+name: Sync resume from Google Drive
+
+on:
+  schedule:
+    # Poll the public Drive folder every 15 minutes.
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Re-sync even if the newest Drive PDF was already processed
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'scripts/resume-parser.mjs'
+      - 'scripts/sync-resume.mjs'
+      - 'scripts/resume-sync.test.mjs'
+      - '.github/workflows/sync-resume.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: resume-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - name: Sync data.json with newest Drive resume
+        id: sync
+        env:
+          FORCE_SYNC: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE_SYNC" = "true" ]; then
+            node scripts/sync-resume.mjs --force
+          else
+            node scripts/sync-resume.mjs
+          fi
+      - name: Commit and push updated content
+        id: commit
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json index.html .resume-sync.json
+          if git diff --cached --quiet; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Sync portfolio content with latest resume"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Trigger site deployment
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
