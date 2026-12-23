@@ -1,9 +1,9 @@
 {
   "name": "Sunny Kumar",
-  "role": "Full Stack Developer",
-  "headline": "I build\\n<em>useful things.</em>",
+  "role": "Full Stack Developer (Java + Angular/React)",
+  "headline": "Full Stack Developer (Java + Angular/React) with 4.5 years of experience building scalable web applications.",
   "tagline": "Full Stack Developer | Java + Angular / React",
-  "intro": "I build reliable, human-centered web applications-from the first thoughtful interface to secure, scalable services behind it.",
+  "intro": "I bring 4.5 years of experience building scalable web applications with Java, Spring Boot, Angular, and React — from the first thoughtful interface to secure, reliable services behind it.",
   "availability": "FULL STACK DEVELOPER | OPEN TO OPPORTUNITIES",
   "location": "BASED IN INDIA | WORKING EVERYWHERE",
   "email": "sunny274.kr@gmail.com",
@@ -11,23 +11,18 @@
   "socials": [
     {
       "label": "GitHub",
-      "url": "https://github.com/"
+      "url": "https://github.com/CodeWithSunny17"
     },
     {
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/"
+      "url": "https://www.linkedin.com/in/sunny-kumar-b1976b146/"
     }
   ],
   "metrics": [
     {
       "value": "4.5",
       "suffix": " yrs",
-      "label": "BUILDING FOR THE WEB"
-    },
-    {
-      "value": "2",
-      "suffix": " teams",
-      "label": "GLOBAL PRODUCT EXPERIENCE"
+      "label": "BUILDING SCALABLE WEB APPS"
     },
     {
       "value": "40",
@@ -37,7 +32,12 @@
     {
       "value": "30",
       "suffix": "%",
-      "label": "FASTER LARGE DATASET RENDERING"
+      "label": "FASTER LARGE-DATASET RENDERING"
+    },
+    {
+      "value": "20",
+      "suffix": "%",
+      "label": "HIGHER USER SATISFACTION"
     }
   ],
   "experience": [
@@ -46,20 +46,25 @@
       "role": "Full Stack Developer",
       "product": "User & Task Management Platform",
       "location": "Noida, India",
-      "period": "June 2025 - Present",
-      "summary": "Building a scalable user and task management platform for complex, multi-level organizational workflows.",
+      "period": "June 2025 – Present",
+      "summary": "Building a scalable User and Task Management platform supporting complex RBAC and hierarchical permissions for multi-level organizational workflows and access governance.",
       "highlights": [
-        "Develop secure Spring Boot services for authentication, role hierarchies, team management, scheduling, and review pipelines.",
-        "Create interactive Angular experiences for onboarding, task lifecycles, approvals, and configurable workflow tables.",
-        "Designed OIDC single sign-on and JWT authorization across application modules, reducing unauthorized access incidents by 40%.",
-        "Built productivity dashboards and a multi-stage Editor -> QC -> Manager -> Pod Lead review workflow.",
-        "Support deployment, monitoring, and scalable application environments on AWS."
+        "Developed highly interactive frontend modules with Angular, TypeScript, and Angular Material, enabling user onboarding, task lifecycle management, approval workflows, and seamless CRUD operations.",
+        "Designed and implemented secure, scalable Spring Boot REST APIs for authentication, role hierarchy mapping, department and workstream management, shift scheduling, and QC/Manager review pipelines.",
+        "Strengthened application security using JWT authentication, Angular route guards, backend authorization layers, and centralized error handling — reducing unauthorized access incidents by 40%.",
+        "Built backend-driven time-tracking and productivity analytics dashboards, providing managers with real-time daily and weekly performance insights across multiple operational teams.",
+        "Designed and integrated OIDC-based Single Sign-On (SSO) authentication for secure federated login, centralized identity management, and seamless access across application modules.",
+        "Developed a configurable dynamic task management table supporting runtime column addition/removal, inline editing, task discussions, and structured error logging.",
+        "Implemented a multi-stage Editor → QC → Manager → Pod Lead workflow with role-based access control, audit tracking, and dashboard-level filtering to monitor task status, reviews, and operational bottlenecks.",
+        "Worked with AWS cloud services for application deployment, cloud infrastructure, monitoring, and scalable application environments."
       ],
       "tags": [
         "Angular",
         "TypeScript",
+        "Angular Material",
         "Spring Boot",
         "OIDC / SSO",
+        "JWT",
         "AWS"
       ]
     },
@@ -67,17 +72,18 @@
       "company": "Infosys Limited",
       "role": "Full Stack Developer",
       "product": "Churn Analysis",
-      "location": "Bhubaneswar, India",
-      "period": "June 2022 - May 2025",
-      "summary": "Developed an analytics experience that brings customer insights to life and helps teams explore churn-reduction strategies.",
+      "location": "Bhubaneshwar, India",
+      "period": "June 2022 – May 2025",
+      "summary": "Developed an intelligent analytics experience that brings customer insights to life and helps teams explore churn-reduction strategies.",
       "highlights": [
-        "Built a responsive React and Redux interface with clear visualizations for customer analytics.",
-        "Translated Figma designs into usable frontend experiences, contributing to 20% higher user satisfaction and 30% fewer user errors.",
-        "Developed Java Spring Boot REST APIs and integrated the OpenAI API to support churn-reduction strategies."
+        "Built an engaging, intelligent frontend with HTML, CSS, JavaScript, React.js, Redux, and a charting library to elevate the user experience and data visualization.",
+        "Translated Figma designs into polished, user-friendly frontend code in close partnership with the design team, boosting user satisfaction by 20% and reducing user error rates by 30%.",
+        "Developed RESTful APIs in Java Spring Boot to integrate seamlessly with the frontend, and integrated the OpenAI API to strategize churn reduction."
       ],
       "tags": [
-        "React",
+        "React.js",
         "Redux",
+        "JavaScript",
         "Java",
         "Spring Boot",
         "OpenAI API"
@@ -87,19 +93,21 @@
       "company": "Infosys Limited",
       "role": "Frontend Developer",
       "product": "Employee Management System",
-      "location": "Bhubaneswar, India",
-      "period": "June 2022 - May 2025",
+      "location": "Bhubaneshwar, India",
+      "period": "June 2022 – May 2025",
       "summary": "Improved a large employee management application with polished screens and faster data-heavy workflows.",
       "highlights": [
-        "Designed 15+ new screens and enhanced 20+ existing experiences for better usability.",
-        "Improved large-table rendering by 30% with pagination, virtual scrolling, and data caching.",
-        "Built reusable React components and Spring Boot services with optimized, paginated database queries."
+        "Designed and developed 15+ new, user-centric screens and enhanced 20+ existing screens, improving usability with responsive, intuitive UI aligned to client requirements and project goals.",
+        "Optimized table rendering for large datasets with pagination, virtual scrolling, and data caching techniques, improving performance by 30%.",
+        "Designed and implemented Spring Boot RESTful services with optimized database queries and pagination support, enabling efficient processing and retrieval of large-scale employee data.",
+        "Built reusable, scalable React UI components with modern JavaScript practices, reducing code duplication and improving development efficiency across modules."
       ],
       "tags": [
-        "React",
+        "React.js",
         "JavaScript",
         "Spring Boot",
         "Pagination",
+        "Virtual Scrolling",
         "Performance"
       ]
     }
@@ -107,66 +115,77 @@
   "featuredProject": "User & Task Management Platform",
   "skills": [
     {
-      "category": "BACKEND",
+      "category": "LANGUAGES",
       "skills": [
         "Java",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "PL/SQL"
+      ]
+    },
+    {
+      "category": "BACKEND",
+      "skills": [
         "Spring Boot",
         "Spring MVC",
         "Spring Security",
         "Spring Data JPA",
-        "REST APIs"
+        "REST APIs",
+        "JWT Authentication",
+        "OAuth 2.0",
+        "OIDC / SSO"
       ]
     },
     {
       "category": "FRONTEND",
       "skills": [
-        "Angular",
-        "React",
+        "React.js",
         "Redux",
-        "TypeScript",
-        "JavaScript",
-        "Angular Material"
+        "Angular",
+        "Angular Material",
+        "HTML",
+        "CSS"
       ]
     },
     {
-      "category": "SECURITY",
-      "skills": [
-        "JWT",
-        "OAuth 2.0",
-        "OIDC / SSO",
-        "RBAC",
-        "Authorization"
-      ]
-    },
-    {
-      "category": "DATA & CLOUD",
+      "category": "DATABASES & MESSAGING",
       "skills": [
         "PostgreSQL",
         "MySQL",
         "MongoDB",
         "Redis",
-        "Kafka",
-        "AWS"
+        "Apache Kafka"
       ]
     },
     {
-      "category": "ENGINEERING",
+      "category": "CLOUD & DEVOPS",
       "skills": [
+        "AWS",
         "Docker",
         "Git",
         "Maven",
+        "Postman"
+      ]
+    },
+    {
+      "category": "CONCEPTS",
+      "skills": [
         "Microservices",
+        "RBAC",
+        "Authentication & Authorization",
         "Distributed Systems",
-        "Agile"
+        "Object-Oriented Programming",
+        "Agile Development"
       ]
     }
   ],
-  "about": "A full stack developer with 4.5 years of experience, I enjoy connecting the dots between a clean user experience and the dependable systems that make it possible. My work spans analytics, employee tools, and secure workflow platforms-always with an eye on usability, performance, and the real people using what we build.",
+  "about": "A full stack developer with 4.5 years of experience, I build scalable web applications with Java, Spring Boot, Angular, and React. My work spans secure user and task management platforms, churn analytics, and employee management systems — always with an eye on usability, performance, and the people using what we build.",
   "education": {
     "degree": "Bachelor of Technology",
     "school": "Lovely Professional University",
     "location": "Jalandhar, Punjab",
-    "period": "August 2016 - June 2020"
+    "period": "August 2016 – June 2020"
   },
   "theme": {
     "name": "Orbital Systems",
