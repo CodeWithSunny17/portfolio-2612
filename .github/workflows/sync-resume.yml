@@ -2,8 +2,8 @@ name: Sync resume from Google Drive
 
 on:
   schedule:
-    # Poll the public Drive folder every 15 minutes.
-    - cron: '*/15 * * * *'
+    # Poll the public Drive folder once daily at 1:49 PM IST (08:19 UTC).
+    - cron: '19 8 * * *'
   workflow_dispatch:
     inputs:
       force:

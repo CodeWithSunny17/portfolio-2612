@@ -16,10 +16,10 @@ This repository is a personal portfolio for Sunny Kumar, built with Vite, React,
 
 ## Resume Sync
 - Google Drive folder (public): https://drive.google.com/drive/folders/1vr-aVn9isZesgSfqH7oqEz6m85gaQ4YM — the uploaded PDF with the newest timestamp wins.
-- `.github/workflows/sync-resume.yml` polls the folder every 15 minutes (and on manual dispatch / sync-script changes). When a newer PDF appears it runs `scripts/sync-resume.mjs`, commits `data.json`, `index.html`, and `.resume-sync.json`, pushes to `main`, then dispatches `deploy.yml` (a `GITHUB_TOKEN` push does not trigger other workflows by itself).
+- `.github/workflows/sync-resume.yml` polls the folder once daily at 1:49 PM IST (`19 8 * * *` UTC) — plus manual dispatch and sync-script/workflow changes. When a newer PDF appears it runs `scripts/sync-resume.mjs`, commits `data.json`, `index.html`, and `.resume-sync.json`, pushes to `main`, then dispatches `deploy.yml` (a `GITHUB_TOKEN` push does not trigger other workflows by itself).
 - `scripts/resume-parser.mjs` parses the one-page LaTeX resume template (header, work experience, skills, education, links). It expects the sections `Work Experience`, `Skills`, `Education`; update the parser and `scripts/resume-sync.test.mjs` if the template changes.
 - `scripts/sync-resume.mjs` replaces resume-driven fields (name, role, headline, email, phone, socials, metrics, experience companies/roles/products/locations/periods/summaries matching existing roles/highlights/tags, featured project, skills, education) and preserves editorial fields (tagline, intro/about with years refreshed, availability, location, theme). `.resume-sync.json` records the last synced Drive file ID/timestamp; delete it or pass `--force` to force a resync.
-- Google Drive is polled by schedule (not a push webhook) since the folder is public with no OAuth app; expect up to ~15 minutes (plus Actions queue time) after uploading a resume.
+- Google Drive is polled by a daily schedule (not a push webhook) since the folder is public with no OAuth app; a resume uploaded after the daily check is picked up on the next day's run (or immediately via manual `workflow_dispatch`). GitHub cron is best-effort, so the daily run may start a few minutes late.
 
 ## Key Architecture
 - **Tech Stack:** React (JSX), Vite, standard CSS.
